@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Test your knowledge of Bryson Chalk's resume." />
+    <title>Test Your Knowledge | Bryson Chalk</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --blue: #1e40af;
+            --blue-dark: #172554;
+            --gold: #d4a017;
+            --ink: #212529;
+            --muted: #5d6672;
+            --paper: #f6f8fc;
+            --line: #d8deeb;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.55;
+        }
+        header {
+            color: #fff;
+            background: var(--blue-dark);
+            border-bottom: 5px solid var(--gold);
+        }
+        .header-inner, main, footer {
+            width: min(900px, calc(100% - 2rem));
+            margin-inline: auto;
+        }
+        .header-inner {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .site-title {
+            margin: 0;
+            font-size: 1.05rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .return-link {
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.6);
+            border-radius: .3rem;
+            padding: .55rem .85rem;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .return-link:hover, .return-link:focus-visible {
+            color: var(--blue-dark);
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+        main { flex: 1; padding-block: 3rem; }
+        .intro { margin-bottom: 1.5rem; }
+        .eyebrow {
+            margin: 0 0 .35rem;
+            color: var(--blue);
+            font-size: .8rem;
+            font-weight: 800;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+        h1 { color: var(--blue-dark); margin: 0 0 .4rem; font-size: clamp(2rem, 6vw, 3.25rem); }
+        .intro p:last-child { color: var(--muted); margin: 0; }
+        .quiz-card {
+            padding: clamp(1.25rem, 4vw, 2rem);
+            background: #fff;
+            border-top: 5px solid var(--blue);
+            border-radius: .35rem;
+            box-shadow: 0 12px 32px rgba(23, 37, 84, .09);
+        }
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 700;
+        }
+        .progress-track {
+            height: .5rem;
+            margin: .65rem 0 1.5rem;
+            overflow: hidden;
+            background: #e7ebf3;
+            border-radius: 999px;
+        }
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: var(--gold);
+            transition: width .25s ease;
+        }
+        #question { margin: 0 0 1.2rem; color: var(--blue-dark); font-size: 1.35rem; }
+        .answers { display: grid; gap: .7rem; }
+        .answer-button {
+            width: 100%;
+            padding: .85rem 1rem;
+            color: var(--ink);
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: .3rem;
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+        .answer-button:hover:not(:disabled), .answer-button:focus-visible {
+            border-color: var(--blue);
+            background: #f0f4ff;
+            transform: translateY(-1px);
+        }
+        .answer-button:focus-visible, .action-button:focus-visible, .return-link:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+        .answer-button:disabled { cursor: default; }
+        .answer-button.correct { color: #14532d; background: #dcfce7; border-color: #4ade80; }
+        .answer-button.incorrect { color: #7f1d1d; background: #fee2e2; border-color: #f87171; }
+        .feedback { min-height: 1.6rem; margin: 1rem 0 0; font-weight: 700; }
+        .feedback.good { color: #166534; }
+        .feedback.bad { color: #991b1b; }
+        .controls { display: flex; justify-content: flex-end; margin-top: 1rem; }
+        .action-button {
+            padding: .75rem 1.1rem;
+            color: #fff;
+            background: var(--blue);
+            border: 0;
+            border-radius: .3rem;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .action-button:hover { background: var(--blue-dark); }
+        .action-button:disabled { opacity: .45; cursor: not-allowed; }
+        .result { text-align: center; padding-block: 1rem; }
+        .result-score { color: var(--blue); font-size: 3rem; font-weight: 800; margin: .5rem 0; }
+        .result-message { color: var(--muted); margin: 0 0 1.25rem; }
+        footer { padding: 1.25rem 0 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+        @media (max-width: 520px) {
+            .header-inner { min-height: 64px; }
+            .site-title { font-size: .85rem; }
+            .return-link { padding: .45rem .6rem; font-size: .9rem; }
+            main { padding-block: 2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <p class="site-title">Resume Challenge</p>
+            <a class="return-link" href="index.html">Return to Resume</a>
+        </div>
+    </header>
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">How well do you know the resume?</p>
+            <h1 id="page-title">Test Your Knowledge</h1>
+            <p>Answer a few questions about Bryson’s experience, education, and accomplishments.</p>
+        </section>
+        <section class="quiz-card" aria-label="Resume knowledge quiz">
+            <div id="quiz-content">
+                <div class="quiz-meta">
+                    <span id="question-count">Question 1 of 6</span>
+                    <span id="score-count">Score: 0</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <h2 id="question" tabindex="-1"></h2>
+                <div class="answers" id="answers"></div>
+                <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+                <div class="controls">
+                    <button class="action-button" id="next-button" type="button" disabled>Next Question</button>
+                </div>
+            </div>
+            <div class="result" id="result" hidden aria-live="polite"></div>
+        </section>
+    </main>
+    <footer>Questions are based on the information in <a href="index.html">Bryson’s resume</a>.</footer>
+    <script>
+        const questions = [
+            {
+                prompt: "Where does Bryson work as a Worksite Competent Person and Carpenter?",
+                choices: ["Okland Construction", "Quick Quack Car Wash", "Brigham Young University", "MathWorks"],
+                answer: 0,
+                detail: "Bryson’s current role is Worksite Competent Person - Carpenter at Okland Construction."
+            },
+            {
+                prompt: "Which mission did Bryson serve in as a Missionary - Zone Leader?",
+                choices: ["Mexico City West Proselytizing Mission", "Salt Lake City Mission", "Mexico City East Mission", "Denver Colorado Mission"],
+                answer: 0,
+                detail: "The resume lists the Mexico City West Proselytizing Mission."
+            },
+            {
+                prompt: "What recognition did Bryson earn at Quick Quack Car Wash?",
+                choices: ["Employee of the Year", "Top Sales Associate for three consecutive months", "Regional Manager", "Customer Service Award"],
+                answer: 1,
+                detail: "He was recognized as Top Sales Associate for three consecutive months."
+            },
+            {
+                prompt: "What degree is Bryson pursuing at Brigham Young University?",
+                choices: ["Bachelor of Accounting", "Bachelor of Computer Science", "Bachelor of Engineering", "Bachelor of Marketing"],
+                answer: 0,
+                detail: "Bryson is pursuing a Bachelor of Accounting, with expected graduation in May 2029."
+            },
+            {
+                prompt: "What GPA is listed for Bryson at BYU?",
+                choices: ["3.23", "3.56", "3.80", "3.98"],
+                answer: 3,
+                detail: "The resume lists a 3.98 GPA at BYU."
+            },
+            {
+                prompt: "How many students did Bryson lead in the MathWorks Math Modeling International Competition?",
+                choices: ["4", "6", "8", "10"],
+                answer: 1,
+                detail: "Bryson led a team of 6 students in developing mathematical models."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionElement = document.getElementById("question");
+        const answersElement = document.getElementById("answers");
+        const feedbackElement = document.getElementById("feedback");
+        const nextButton = document.getElementById("next-button");
+        const questionCount = document.getElementById("question-count");
+        const scoreCount = document.getElementById("score-count");
+        const progressTrack = document.querySelector(".progress-track");
+        const progressFill = document.getElementById("progress-fill");
+        const quizContent = document.getElementById("quiz-content");
+        const resultElement = document.getElementById("result");
+
+        function showQuestion() {
+            answered = false;
+            const question = questions[currentQuestion];
+            questionCount.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            scoreCount.textContent = `Score: ${score}`;
+            questionElement.textContent = question.prompt;
+            feedbackElement.textContent = "";
+            feedbackElement.className = "feedback";
+            nextButton.disabled = true;
+            nextButton.textContent = currentQuestion === questions.length - 1 ? "See Results" : "Next Question";
+            answersElement.replaceChildren();
+
+            question.choices.forEach((choice, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "answer-button";
+                button.textContent = choice;
+                button.addEventListener("click", () => chooseAnswer(index, button));
+                answersElement.append(button);
+            });
+            progressTrack.setAttribute("aria-valuenow", String(currentQuestion));
+            progressFill.style.width = `${(currentQuestion / questions.length) * 100}%`;
+        }
+
+        function chooseAnswer(selectedIndex, selectedButton) {
+            if (answered) return;
+            answered = true;
+            const question = questions[currentQuestion];
+            const buttons = [...answersElement.querySelectorAll("button")];
+            buttons.forEach((button) => { button.disabled = true; });
+            buttons[question.answer].classList.add("correct");
+
+            if (selectedIndex === question.answer) {
+                score += 1;
+                feedbackElement.textContent = `Correct! ${question.detail}`;
+                feedbackElement.classList.add("good");
+            } else {
+                selectedButton.classList.add("incorrect");
+                feedbackElement.textContent = `Not quite. ${question.detail}`;
+                feedbackElement.classList.add("bad");
+            }
+            scoreCount.textContent = `Score: ${score}`;
+            progressTrack.setAttribute("aria-valuenow", String(currentQuestion + 1));
+            progressFill.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            nextButton.disabled = false;
+            nextButton.focus();
+        }
+
+        function showResults() {
+            quizContent.hidden = true;
+            resultElement.hidden = false;
+            const percentage = Math.round((score / questions.length) * 100);
+            let message = "Give it another try and see what you remember.";
+            if (score === questions.length) message = "Perfect score! You know the resume inside and out.";
+            else if (score >= 4) message = "Nice work! You remembered most of the details.";
+            resultElement.innerHTML = `
+                <p class="eyebrow">Quiz complete</p>
+                <h2>Your result</h2>
+                <p class="result-score">${score} / ${questions.length}</p>
+                <p class="result-message">${message} (${percentage}%)</p>
+                <button class="action-button" id="restart-button" type="button">Play Again</button>
+            `;
+            document.getElementById("restart-button").addEventListener("click", restartQuiz);
+            document.getElementById("restart-button").focus();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            resultElement.hidden = true;
+            quizContent.hidden = false;
+            showQuestion();
+            questionElement.focus();
+        }
+
+        nextButton.addEventListener("click", () => {
+            if (!answered) return;
+            currentQuestion += 1;
+            if (currentQuestion < questions.length) showQuestion();
+            else showResults();
+        });
+
+        showQuestion();
+    </script>
+</body>
+</html>
